@@ -1,59 +1,129 @@
+/* =========================================
+   GLOBAL THEME: MATTE BLACK GRID & ORANGE-RED
+   ========================================= */
+:root {
+  --bg-black: #121212;
+  --bg-surface: #1b1b1b;
+  --bg-surface-hover: #242424;
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --accent-orange: #e94822;
+  --accent-orange-hover: #ff572e;
+  --text-white: #ffffff;
+  --text-muted: #9ca3af;
+  --border-dark: #2c2c2c;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --transition: all 0.25s ease;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Segoe UI", sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 body {
-  background: #f1f5f9;
+  background-color: var(--bg-black);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  color: var(--text-white);
+  line-height: 1.6;
 }
 
+/* =========================================
+   HEADER & NAVIGATION
+   ========================================= */
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 30px;
-  background: #ffffff;
-  color: #1e293b;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 18px 48px;
+  background: rgba(18, 18, 18, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-dark);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 .header h2 {
   font-size: 22px;
-  font-weight: 600;
-  color: #16a34a;
+  font-weight: 800;
+  color: var(--text-white);
+  letter-spacing: 0.5px;
+}
+
+.header h2 span {
+  background: var(--accent-orange);
+  color: var(--text-white);
+  padding: 2px 8px;
+  border-radius: 4px;
 }
 
 .nav-links {
   display: flex;
-  gap: 20px;
+  gap: 16px;
+  align-items: center;
 }
 
 .nav-links a {
   text-decoration: none;
-  color: #334155;
-  font-size: 15px;
+  color: var(--text-muted);
+  font-size: 14px;
   font-weight: 500;
-  padding: 6px 10px;
-  border-radius: 6px;
-  transition: 0.3s;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  transition: var(--transition);
 }
 
 .nav-links a:hover {
-  background: #16a34a;
-  color: #fff;
+  color: var(--accent-orange);
+}
+
+/* Highlights the last link (Login) as a white pill button like the mockup */
+.nav-links a:last-child,
+.nav-links a.active {
+  background: var(--text-white);
+  color: var(--bg-black);
+  font-weight: 700;
+  padding: 8px 22px;
+}
+
+.nav-links a:last-child:hover {
+  background: var(--accent-orange);
+  color: var(--text-white);
 }
 
 @media (max-width: 768px) {
   .header {
     flex-direction: column;
     text-align: center;
-    gap: 10px;
+    padding: 16px 20px;
+    gap: 12px;
   }
 
   .nav-links {
     justify-content: center;
     flex-wrap: wrap;
+    gap: 8px;
   }
+}
+
+/* FORCE MATTE BLACK GRID BACKGROUND ACROSS ALL WRAPPERS */
+html,
+body,
+#root,
+.App,
+.app,
+.main-container {
+  min-height: 100vh;
+  background-color: #121212 !important;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px) !important;
+  background-size: 64px 64px !important;
+  color: #ffffff !important;
 }

@@ -90,7 +90,7 @@ function Addcourt() {
     <div className="upload-container">
 
       <div className="upload-box">
-        <h2>Upload Racquet</h2>
+        <h2>Upload Courts</h2>
 
         <input
           name="name"
@@ -122,7 +122,7 @@ function Addcourt() {
 
 
       <div className="table-container">
-        <h2>Racquets List</h2>
+        <h2>Courts List</h2>
 
         <table border="1" cellPadding="10">
           <thead>
