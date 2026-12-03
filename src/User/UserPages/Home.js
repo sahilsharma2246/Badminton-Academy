@@ -4,27 +4,30 @@ import "./Home.css";
 function Home() {
   return (
     <div className="layout-container">
-      {/* Hero Banner with Action Background Image from public/img */}
-      <div
-        className="hero"
-        style={{
-          backgroundImage: `linear-gradient(to right, rgba(18, 18, 18, 0.94) 35%, rgba(18, 18, 18, 0.55) 70%, rgba(18, 18, 18, 0.2) 100%), url("/img/img.png")`
-        }}
-      >
-        <div className="hero-text">
-          <h1>
-            🏸 Welcome to <span>Court Masters</span>
-          </h1>
-          <p>
-            Book courts, improve your skills, and enjoy the best badminton
-            experience.
-          </p>
-          <a href="/courts" className="btn">
-            Book Now
-          </a>
-        </div>
-      </div>
+  {/* Hero Banner with Priority <img> Layer */}
+  <div className="hero">
+    <img
+      src={`/img/img.png`}
+      alt="Court Masters indoor badminton arena"
+      className="hero-bg-img"
+      fetchPriority="high"
+      decoding="sync"
+    />
+    <div className="hero-overlay" />
 
+    <div className="hero-text">
+      <h1>
+        🏸 Welcome to <span>Court Masters</span>
+      </h1>
+      <p>
+        Book courts, improve your skills, and enjoy the best badminton
+        experience.
+      </p>
+      <a href="/courts" className="btn">
+        Book Now
+      </a>
+    </div>
+  </div>
       {/* About Section */}
       <div className="card about-section">
         <div className="about-text">
