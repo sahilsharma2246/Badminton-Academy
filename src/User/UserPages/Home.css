@@ -1,36 +1,48 @@
 /* =========================================
-   HOME PAGE (Matte Black Grid & Orange-Red)
+   COMPLETE HOME PAGE (Matte Black Grid & Orange-Red)
+   ========================================= */
+.layout-container {
+  padding: 0 16px;
+}
+
+/* =========================================
+   1. HERO BANNER (Works with inline public/img URL)
    ========================================= */
 .hero,
 .card.hero {
   max-width: 1200px;
   margin: 28px auto 40px;
-  padding: 84px 52px;
+  padding: 90px 52px;
   border-radius: 20px;
-  background-color: #141414 !important;
-  background-image:
-    radial-gradient(circle at 82% 50%, rgba(233, 72, 34, 0.28) 0%, rgba(20, 20, 20, 0.95) 55%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px) !important;
-  background-size: auto, 64px 64px, 64px 64px !important;
+  background-color: #141414;
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
   border: 1px solid #2c2c2c !important;
   color: #ffffff !important;
   text-align: left;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-text {
+  max-width: 620px;
+  position: relative;
+  z-index: 2;
 }
 
 .hero h1,
 .card.hero h1 {
-  font-size: 56px;
+  font-size: 54px;
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: -1px;
-  max-width: 650px;
   margin-bottom: 18px;
   color: #ffffff !important;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
 }
 
-/* Wrap any words in <span> inside your <h1> to make them vibrant orange-red */
 .hero h1 span,
 .card.hero h1 span {
   color: #e94822 !important;
@@ -39,9 +51,10 @@
 .hero p,
 .card.hero p {
   font-size: 16px;
-  color: #a1a1aa !important;
+  color: #e5e7eb !important;
   max-width: 500px;
   line-height: 1.65;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
 }
 
 .hero .btn,
@@ -57,19 +70,36 @@
   color: #ffffff !important;
 }
 
-/* ABOUT SECTION */
-.about-section,
-.card.about-section {
+/* =========================================
+   2. GLOBAL .card OVERRIDE
+   ========================================= */
+.card {
   max-width: 1200px;
   margin: 0 auto 36px;
+  padding: 36px;
+  background: #1b1b1b !important;
+  border: 1px solid #2c2c2c !important;
+  border-radius: 20px;
+  color: #ffffff !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.card h2 {
+  font-size: 30px;
+  font-weight: 800;
+  color: #ffffff !important;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+/* =========================================
+   3. ABOUT SECTION
+   ========================================= */
+.about-section,
+.card.about-section {
   display: flex;
   gap: 36px;
   align-items: center;
-  background: #1b1b1b !important;
-  border: 1px solid #2c2c2c !important;
-  padding: 40px;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
 .about-text {
@@ -77,7 +107,7 @@
 }
 
 .about-text h2 {
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 800;
   line-height: 1.15;
   color: #ffffff !important;
@@ -104,53 +134,43 @@
   border-color: #e94822;
 }
 
-/* FEATURES GRID */
+/* =========================================
+   4. WHY CHOOSE US (.features)
+   ========================================= */
+.card .features,
 .features {
   max-width: 1200px;
-  margin: 24px auto 36px;
+  margin: 16px auto 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 16px;
 }
 
+.card .feature-box,
 .feature-box {
-  background: #1b1b1b;
-  border: 1px solid #2c2c2c;
-  color: #ffffff;
-  padding: 20px 16px;
+  background: #121212 !important;
+  border: 1px solid #2c2c2c !important;
+  color: #ffffff !important;
+  padding: 22px 18px;
   border-radius: 14px;
   text-align: center;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   transition: all 0.25s ease;
 }
 
+.card .feature-box:hover,
 .feature-box:hover {
-  background: #e94822;
-  border-color: #e94822;
-  color: #ffffff;
+  background: #e94822 !important;
+  border-color: #e94822 !important;
+  color: #ffffff !important;
   transform: translateY(-4px);
   box-shadow: 0 10px 25px rgba(233, 72, 34, 0.35);
 }
 
-/* GALLERY ("Our-Courts") */
-.card:has(.gallery) {
-  max-width: 1200px;
-  margin: 0 auto 36px;
-  padding: 32px;
-  background: #1b1b1b !important;
-  border: 1px solid #2c2c2c !important;
-  border-radius: 20px;
-}
-
-.card:has(.gallery) h2,
-.card:has(.gallery) h3 {
-  font-size: 28px;
-  font-weight: 800;
-  color: #ffffff !important;
-  margin-bottom: 20px;
-}
-
+/* =========================================
+   5. GALLERY ("Our Courts")
+   ========================================= */
 .gallery {
   max-width: 1200px;
   margin: 16px auto 0;
@@ -173,11 +193,12 @@
   border-color: #e94822;
 }
 
-/* CALL TO ACTION (CTA) */
+/* =========================================
+   6. CALL TO ACTION (CTA)
+   ========================================= */
 div.card.cta,
 .card.cta,
 .cta {
-  max-width: 1200px;
   margin: 24px auto 48px;
   text-align: center;
   padding: 56px 32px;
@@ -225,7 +246,9 @@ div.card.cta,
   transform: translateY(-2px);
 }
 
-/* SHARED PILL BUTTON */
+/* =========================================
+   7. SHARED PILL BUTTON
+   ========================================= */
 .btn {
   display: inline-block;
   margin-top: 24px;
@@ -248,12 +271,24 @@ div.card.cta,
   box-shadow: 0 8px 24px rgba(233, 72, 34, 0.35);
 }
 
+/* =========================================
+   8. RESPONSIVE MOBILE VIEW
+   ========================================= */
 @media (max-width: 768px) {
+  .layout-container {
+    padding: 0;
+  }
+
   .hero,
   .card.hero {
     margin: 16px;
-    padding: 48px 24px;
+    padding: 52px 24px;
     text-align: center;
+    background-position: center center;
+  }
+
+  .hero-text {
+    max-width: 100%;
   }
 
   .hero h1,
@@ -261,10 +296,17 @@ div.card.cta,
     font-size: 34px;
   }
 
+  .card {
+    margin: 0 16px 24px;
+    padding: 24px 18px;
+  }
+
+  .card h2 {
+    font-size: 24px;
+  }
+
   .about-section,
   .card.about-section {
-    margin: 0 16px 24px;
-    padding: 24px;
     flex-direction: column;
     text-align: center;
   }
@@ -274,11 +316,8 @@ div.card.cta,
     height: 220px;
   }
 
-  .features,
-  .gallery,
-  .card:has(.gallery) {
-    margin-left: 16px;
-    margin-right: 16px;
+  .gallery img {
+    height: 170px;
   }
 
   div.card.cta,
@@ -287,71 +326,9 @@ div.card.cta,
     margin: 0 16px 32px;
     padding: 36px 20px;
   }
-}
 
-/* =========================================
-   GLOBAL .card OVERRIDE (Matte Black Theme)
-   ========================================= */
-.card {
-  max-width: 1200px;
-  margin: 0 auto 36px;
-  padding: 36px;
-  background: #1b1b1b !important;
-  border: 1px solid #2c2c2c !important;
-  border-radius: 20px;
-  color: #ffffff !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-}
-
-.card h2 {
-  font-size: 30px;
-  font-weight: 800;
-  color: #ffffff !important;
-  margin-bottom: 20px;
-  letter-spacing: -0.5px;
-}
-
-/* =========================================
-   WHY CHOOSE US (.features inside .card)
-   ========================================= */
-.card .features,
-.features {
-  max-width: 1200px;
-  margin: 16px auto 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-}
-
-.card .feature-box,
-.feature-box {
-  background: #121212 !important;
-  border: 1px solid #2c2c2c !important;
-  color: #ffffff !important;
-  padding: 22px 18px;
-  border-radius: 14px;
-  text-align: center;
-  font-size: 16px;
-  font-weight: 700;
-  transition: all 0.25s ease;
-}
-
-.card .feature-box:hover,
-.feature-box:hover {
-  background: #e94822 !important;
-  border-color: #e94822 !important;
-  color: #ffffff !important;
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(233, 72, 34, 0.35);
-}
-
-@media (max-width: 768px) {
-  .card {
-    margin: 0 16px 24px;
-    padding: 24px 18px;
-  }
-
-  .card h2 {
-    font-size: 24px;
+  .card.cta h2,
+  .cta h2 {
+    font-size: 26px;
   }
 }

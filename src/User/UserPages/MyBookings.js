@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
 import firedb from "../../Firebase";
-import "./Booking.css"
+import "./Booking.css";
 
 function MyBookings() {
-
   const [cart, setCart] = useState([]);
   const [user, setUser] = useState({
     name: "",
@@ -12,22 +11,36 @@ function MyBookings() {
     time: ""
   });
 
-  
   useEffect(() => {
     const data = JSON.parse(localStorage.getItem("cart")) || [];
     setCart(data);
   }, []);
 
- 
   const handleChange = (e) => {
     setUser({ ...user, [e.target.name]: e.target.value });
   };
 
-  // ✅ Total Price
+  // Remove single court from cart
+  const removeFromCart = (indexToRemove) => {
+    const updatedCart = cart.filter((_, index) => index !== indexToRemove);
+    setCart(updatedCart);
+    localStorage.setItem("cart", JSON.stringify(updatedCart));
+  };
+
+  // Clear entire cart
+  const clearCart = () => {
+    setCart([]);
+    localStorage.removeItem("cart");
+  };
+
+  // Total Price
   const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
 
- 
   const payNow = () => {
+    if (cart.length === 0) {
+      alert("Your cart is empty");
+      return;
+    }
 
     if (!user.name || !user.phone || !user.date || !user.time) {
       alert("Fill all details");
@@ -45,7 +58,7 @@ function MyBookings() {
 
     alert("Booking Successful ✅");
 
-    localStorage.removeItem("cart"); // clear cart
+    localStorage.removeItem("cart");
     setCart([]);
 
     setUser({
@@ -58,31 +71,43 @@ function MyBookings() {
 
   return (
     <div className="booking-page">
-
       <h2>My Bookings</h2>
 
-      
       {cart.length === 0 ? (
-        <p>No items in cart</p>
+        <p className="empty-cart-msg">No items in cart</p>
       ) : (
-        <div className="cart-list">
-          {cart.map((item, index) => (
-            <div key={index} className="cart-card">
-              <img src={item.img} alt="" />
+        <>
+          <div className="cart-list">
+            {cart.map((item, index) => (
+              <div key={index} className="cart-card">
+                <img src={item.img} alt={item.name} />
 
-              <div>
-                <h3>{item.name}</h3>
-                <p>₹{item.price}</p>
+                <div className="cart-info">
+                  <h3>{item.name}</h3>
+                  <p>₹{item.price}</p>
+                </div>
+
+                <button
+                  type="button"
+                  className="remove-item-btn"
+                  onClick={() => removeFromCart(index)}
+                >
+                  Remove
+                </button>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+
+          <div className="clear-cart-wrapper">
+            <button type="button" className="clear-cart-btn" onClick={clearCart}>
+              Clear Cart
+            </button>
+          </div>
+        </>
       )}
 
-     
       <h3>Total: ₹{total}</h3>
 
-      
       <div className="booking-form">
         <input
           name="name"
@@ -112,11 +137,10 @@ function MyBookings() {
           onChange={handleChange}
         />
 
-        <button onClick={payNow}>
+        <button type="button" className="pay-btn" onClick={payNow}>
           Pay Now
         </button>
       </div>
-
     </div>
   );
 }

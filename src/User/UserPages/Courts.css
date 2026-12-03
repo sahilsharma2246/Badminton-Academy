@@ -2,70 +2,130 @@
    COURTS PAGE (Matte Black Grid & Orange-Red)
    ========================================= */
 .courts-page {
-  padding: 48px 32px;
+  padding: 48px 24px 64px;
   max-width: 1200px;
   margin: 0 auto;
   text-align: center;
 }
 
+.courts-header {
+  margin-bottom: 40px;
+}
+
 .courts-page h2 {
-  font-size: 36px;
+  font-size: 40px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -0.5px;
   color: #ffffff;
-  margin-bottom: 32px;
+  margin-bottom: 10px;
 }
 
+.courts-page h2 span {
+  color: #e94822;
+}
+
+.courts-header p {
+  color: #9ca3af;
+  font-size: 15px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.no-courts-msg {
+  color: #9ca3af;
+  font-size: 16px;
+  padding: 40px 0;
+}
+
+/* =========================================
+   COURTS GRID & CARDS
+   ========================================= */
 .courts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 26px;
 }
 
 .court-card {
   background: #1b1b1b;
   border: 1px solid #2c2c2c;
-  padding: 16px 16px 24px;
-  border-radius: 18px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
   transition: all 0.25s ease;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  text-align: left;
 }
 
 .court-card:hover {
   transform: translateY(-6px);
   border-color: #e94822;
-  box-shadow: 0 16px 36px rgba(233, 72, 34, 0.2);
+  box-shadow: 0 18px 40px rgba(233, 72, 34, 0.22);
+}
+
+/* Image Container with Zoom & Floating Price Tag */
+.court-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  background: #121212;
 }
 
 .court-card img {
   width: 100%;
-  height: 320px;
+  height: 100%;
   object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 16px;
+  transition: transform 0.35s ease;
+}
+
+.court-card:hover img {
+  transform: scale(1.06);
+}
+
+.price-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(18, 18, 18, 0.88);
+  backdrop-filter: blur(6px);
+  border: 1px solid #e94822;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* Card Body */
+.court-details {
+  padding: 22px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .court-card h3 {
   color: #ffffff;
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 800;
   margin-bottom: 6px;
+  letter-spacing: -0.3px;
 }
 
 .court-card p {
   color: #e94822;
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 20px;
 }
 
+/* Pill Action Button */
 .court-card button {
   margin-top: auto;
-  padding: 12px 24px;
+  padding: 13px 24px;
   width: 100%;
   border: none;
   border-radius: 999px;
@@ -73,6 +133,8 @@
   color: #121212;
   font-size: 14px;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
   cursor: pointer;
   transition: all 0.25s ease;
 }
@@ -81,14 +143,31 @@
   background: #e94822;
   color: #ffffff;
   transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(233, 72, 34, 0.35);
 }
 
+.court-card button.added {
+  background: #e94822;
+  color: #ffffff;
+}
+
+/* =========================================
+   RESPONSIVE MOBILE VIEW
+   ========================================= */
 @media (max-width: 768px) {
   .courts-page {
-    padding: 32px 16px;
+    padding: 32px 16px 48px;
   }
 
-  .court-card img {
+  .courts-page h2 {
+    font-size: 30px;
+  }
+
+  .court-img-wrapper {
     height: 200px;
+  }
+
+  .court-details {
+    padding: 18px 20px 22px;
   }
 }
